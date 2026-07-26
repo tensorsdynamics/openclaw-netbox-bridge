@@ -1,7 +1,5 @@
 # OpenClaw NetBox Bridge
 
-[![CI](https://github.com/tensorsdynamics/openclaw-netbox-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/tensorsdynamics/openclaw-netbox-bridge/actions/workflows/ci.yml)
-
 A typed [OpenClaw](https://github.com/openclaw/openclaw) plugin for NetBox inventory, guarded REST operations, IP planning and power-port workflows.
 
 > **Status:** public beta. The plugin is useful now, while the compatibility matrix, IPv6 rules, response limits and release automation are still being completed.
@@ -50,7 +48,7 @@ npm run test:package
 npm audit --omit=dev --audit-level=high
 ```
 
-The package smoke test confirms that an isolated OpenClaw installation registers all plugin tools.
+The package smoke test confirms that an isolated OpenClaw installation registers all plugin tools. The public CI workflow is prepared locally and will be enabled as soon as the repository credential has the GitHub `workflow` scope.
 
 ## Repository layout
 

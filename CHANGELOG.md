@@ -11,7 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Unt
 - public OpenClaw NetBox Bridge package with a clean Git history;
 - typed inventory, IP planning, generic REST and power-port tools;
 - safe defaults for TLS, writes and host reachability checks;
-- unit tests, build, package-install smoke test and public CI;
+- unit tests, build and package-install smoke test; the prepared CI workflow will be enabled after the repository credential receives GitHub `workflow` scope;
 - public installation, architecture, security and agent-operation documentation.
 
 ### Security
