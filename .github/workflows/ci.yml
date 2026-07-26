@@ -46,6 +46,7 @@ jobs:
           const result = JSON.parse(fs.readFileSync("/tmp/npm-pack.json", "utf8"));
           const files = result[0]?.files?.map((entry) => entry.path).sort() ?? [];
           const allowed = [
+            "LICENSE",
             "README.md",
             "index.ts",
             "openclaw.plugin.json",
