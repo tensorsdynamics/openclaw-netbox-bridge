@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+.trash/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+static/racks/

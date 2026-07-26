@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest a small, safe improvement to the public plugin.
+title: "feat: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed safe behavior
+    validations:
+      required: true

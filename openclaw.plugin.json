@@ -1,0 +1,104 @@
+{
+  "id": "netbox-bridge",
+  "name": "NetBox Bridge",
+  "description": "NetBox tools for inventory, guarded REST operations, and power-port workflows",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "baseUrl": {
+        "type": "string",
+        "minLength": 1
+      },
+      "token": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "env",
+                  "file",
+                  "exec"
+                ]
+              },
+              "provider": {
+                "type": "string",
+                "minLength": 1
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "source",
+              "provider",
+              "id"
+            ]
+          }
+        ]
+      },
+      "verifyTls": {
+        "type": "boolean"
+      },
+      "defaultLimit": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 200
+      },
+      "enableGenericMutations": {
+        "type": "boolean",
+        "default": false
+      },
+      "allowedMutationPrefixes": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "default": []
+      },
+      "enablePowerWrites": {
+        "type": "boolean",
+        "default": false
+      },
+      "enableReachabilityProbe": {
+        "type": "boolean",
+        "default": false
+      }
+    }
+  },
+  "contracts": {
+    "tools": [
+      "netbox_search_all",
+      "netbox_describe_api",
+      "netbox_query_api",
+      "netbox_mutate_api",
+      "netbox_list_devices",
+      "netbox_get_device",
+      "netbox_list_power_ports",
+      "netbox_update_power_port_draw",
+      "netbox_update_device_power_draw",
+      "netbox_list_virtual_machines",
+      "netbox_get_virtual_machine",
+      "netbox_list_ip_addresses",
+      "netbox_get_ip_address",
+      "netbox_list_prefixes",
+      "netbox_get_prefix",
+      "netbox_get_available_ips",
+      "netbox_check_ip_availability",
+      "netbox_prepare_device_draft",
+      "netbox_check_device_presence"
+    ]
+  }
+}

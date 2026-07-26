@@ -1,0 +1,26 @@
+{
+  "plugins": {
+    "load": {
+      "paths": ["/absolute/path/to/openclaw-netbox-bridge"]
+    },
+    "entries": {
+      "netbox-bridge": {
+        "enabled": true,
+        "config": {
+          "baseUrl": "https://netbox.example.com",
+          "token": {
+            "source": "env",
+            "provider": "default",
+            "id": "NETBOX_TOKEN"
+          },
+          "verifyTls": true,
+          "defaultLimit": 20,
+          "enableGenericMutations": false,
+          "allowedMutationPrefixes": [],
+          "enablePowerWrites": false,
+          "enableReachabilityProbe": false
+        }
+      }
+    }
+  }
+}

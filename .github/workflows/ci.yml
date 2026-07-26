@@ -1,0 +1,76 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: secret scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+
+  plugin:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm run test:package
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Verify package contents
+        run: |
+          npm pack --dry-run --json --ignore-scripts --silent > /tmp/npm-pack.json
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const result = JSON.parse(fs.readFileSync("/tmp/npm-pack.json", "utf8"));
+          const files = result[0]?.files?.map((entry) => entry.path).sort() ?? [];
+          const allowed = [
+            "README.md",
+            "index.ts",
+            "openclaw.plugin.json",
+            "package.json",
+            "src/client.ts",
+            "dist/index.js",
+            "dist/index.js.map",
+            "dist/src/client.js",
+            "dist/src/client.js.map"
+          ].sort();
+          if (JSON.stringify(files) !== JSON.stringify(allowed)) {
+            throw new Error(`Unexpected package files: ${JSON.stringify(files)}`);
+          }
+          NODE
+
+  codeql:
+    name: codeql
+    runs-on: ubuntu-latest
+    permissions:
+      security-events: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+      - uses: github/codeql-action/autobuild@v3
+      - uses: github/codeql-action/analyze@v3
