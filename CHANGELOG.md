@@ -22,4 +22,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Unt
 
 ## Unreleased
 
+### Changed
+
+- plugin labels and model-facing tool descriptions are now consistently in English.
+
 See [docs/release-roadmap.md](docs/release-roadmap.md) for planned compatibility, timeout, redaction and release work.

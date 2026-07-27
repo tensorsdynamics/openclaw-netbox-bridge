@@ -137,7 +137,7 @@ type NetboxPluginConfig = Partial<NetboxBridgeConfig> & {
 export default definePluginEntry({
   id: "netbox-bridge",
   name: "NetBox Bridge",
-  description: "Bridge для NetBox в OpenClaw: read inventory, generic REST API surface и guarded write tools для power draw",
+  description: "OpenClaw tools for NetBox inventory, IP planning, guarded REST operations, and power-port workflows.",
   register(api) {
     const cfg = api.pluginConfig as NetboxPluginConfig | undefined;
     const baseUrl = cfg?.baseUrl ?? process.env.NETBOX_BASE_URL;
@@ -179,8 +179,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_search_all",
-      label: "NetBox, общий поиск",
-      description: "Ищет по NetBox сразу устройства, ВМ и IP-адреса по строке q",
+      label: "NetBox: Global Search",
+      description: "Search NetBox devices, virtual machines, and IP addresses by a query string.",
       parameters: Type.Object({
         q: Type.String({ minLength: 1 }),
         limit: Type.Optional(Type.Number({ minimum: 1, maximum: 200 })),
@@ -193,8 +193,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_describe_api",
-      label: "NetBox, describe API endpoint",
-      description: "Показывает, что NetBox разрешает на конкретном REST endpoint через OPTIONS: методы, поля, required/read-only и shape payload.",
+      label: "NetBox: Describe API Endpoint",
+      description: "Inspect a NetBox REST endpoint through OPTIONS to learn supported methods, fields, required/read-only properties, and payload shape.",
       parameters: NetboxApiDescribeParam,
       async execute(_id, params) {
         return format(await (await getClient()).describeApi(params as NetboxApiDescribeParams));
@@ -203,8 +203,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_query_api",
-      label: "NetBox, универсальный GET",
-      description: "Универсальный read-only доступ к NetBox REST API. Работает по path вроде /api/dcim/devices/ или dcim/devices/646 с optional query object.",
+      label: "NetBox: Query API",
+      description: "Perform a read-only GET request against a NetBox REST API path with optional query parameters.",
       parameters: NetboxApiQueryParam,
       async execute(_id, params) {
         return format(await (await getClient()).queryApi(params as NetboxApiQueryParams));
@@ -213,8 +213,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_mutate_api",
-      label: "NetBox, универсальный mutate",
-      description: "Универсальный POST/PUT/PATCH/DELETE для NetBox REST API с guardrails и preview-first режимом. По умолчанию commit=false.",
+      label: "NetBox: Mutate API",
+      description: "Preview or commit a guarded NetBox REST POST, PUT, PATCH, or DELETE request. Defaults to commit=false.",
       parameters: NetboxApiMutateParam,
       async execute(_id, params) {
         const input = params as NetboxApiMutateParams;
@@ -230,8 +230,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_list_devices",
-      label: "NetBox, список устройств",
-      description: "Список и поиск устройств NetBox по q/name, status, site, tenant, role и device type",
+      label: "NetBox: List Devices",
+      description: "List and search NetBox devices by query/name, status, site, tenant, role, or device type.",
       parameters: ListParams,
       async execute(_id, params) {
         return format(await (await getClient()).listDevices(params as NetboxListParams));
@@ -240,8 +240,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_get_device",
-      label: "NetBox, карточка устройства",
-      description: "Карточка устройства NetBox по id",
+      label: "NetBox: Get Device",
+      description: "Get a NetBox device by numeric ID.",
       parameters: IdParam,
       async execute(_id, params) {
         return format(await (await getClient()).getDevice((params as { id: number }).id));
@@ -250,8 +250,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_list_power_ports",
-      label: "NetBox, power ports устройства",
-      description: "Показывает power ports NetBox и текущие allocated_draw/maximum_draw, можно фильтровать по device_id или имени устройства",
+      label: "NetBox: List Power Ports",
+      description: "List NetBox power ports and their allocated_draw/maximum_draw values, optionally filtered by device ID or name.",
       parameters: PowerPortListParam,
       async execute(_id, params) {
         return format(await (await getClient()).listPowerPorts(params as NetboxListParams & { device?: string }));
@@ -260,8 +260,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_update_power_port_draw",
-      label: "NetBox, изменить энергопотребление power port",
-      description: "Preview/commit изменения allocated_draw и maximum_draw на конкретном power port. По умолчанию commit=false и запись в NetBox не выполняется.",
+      label: "NetBox: Update Power Port Draw",
+      description: "Preview or commit allocated_draw and maximum_draw changes for one NetBox power port. Defaults to commit=false.",
       parameters: PowerPortDrawUpdateParam,
       async execute(_id, params) {
         const input = params as NetboxPowerDrawUpdateParams;
@@ -274,8 +274,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_update_device_power_draw",
-      label: "NetBox, изменить энергопотребление устройства",
-      description: "Preview/commit изменения draw по устройству. Для нескольких БП требует power_port_name или strategy=split_evenly/set_each_port. По умолчанию commit=false.",
+      label: "NetBox: Update Device Power Draw",
+      description: "Preview or commit power-draw changes for a NetBox device. Multi-PSU devices require an explicit port or a split strategy. Defaults to commit=false.",
       parameters: DevicePowerDrawUpdateParam,
       async execute(_id, params) {
         const input = params as NetboxDevicePowerDrawUpdateParams;
@@ -288,8 +288,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_list_virtual_machines",
-      label: "NetBox, список ВМ",
-      description: "Список и поиск виртуальных машин NetBox по q/name, cluster, tenant, role и status",
+      label: "NetBox: List Virtual Machines",
+      description: "List and search NetBox virtual machines by query/name, cluster, tenant, role, or status.",
       parameters: ListParams,
       async execute(_id, params) {
         return format(await (await getClient()).listVirtualMachines(params as NetboxListParams));
@@ -298,8 +298,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_get_virtual_machine",
-      label: "NetBox, карточка ВМ",
-      description: "Карточка виртуальной машины NetBox по id",
+      label: "NetBox: Get Virtual Machine",
+      description: "Get a NetBox virtual machine by numeric ID.",
       parameters: IdParam,
       async execute(_id, params) {
         return format(await (await getClient()).getVirtualMachine((params as { id: number }).id));
@@ -308,8 +308,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_list_ip_addresses",
-      label: "NetBox, список IP",
-      description: "Список и поиск IP-адресов NetBox по q/address, tenant и status",
+      label: "NetBox: List IP Addresses",
+      description: "List and search NetBox IP addresses by query/address, tenant, or status.",
       parameters: ListParams,
       async execute(_id, params) {
         return format(await (await getClient()).listIpAddresses(params as NetboxListParams));
@@ -318,8 +318,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_get_ip_address",
-      label: "NetBox, карточка IP",
-      description: "Карточка IP-адреса NetBox по id",
+      label: "NetBox: Get IP Address",
+      description: "Get a NetBox IP address by numeric ID.",
       parameters: IdParam,
       async execute(_id, params) {
         return format(await (await getClient()).getIpAddress((params as { id: number }).id));
@@ -328,8 +328,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_list_prefixes",
-      label: "NetBox, список префиксов",
-      description: "Список и поиск префиксов NetBox по q или parent, с optional VRF",
+      label: "NetBox: List Prefixes",
+      description: "List and search NetBox prefixes by query or parent prefix, with optional VRF filtering.",
       parameters: ListParams,
       async execute(_id, params) {
         return format(await (await getClient()).listPrefixes(params as NetboxListParams));
@@ -338,8 +338,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_get_prefix",
-      label: "NetBox, карточка префикса",
-      description: "Карточка префикса NetBox по id",
+      label: "NetBox: Get Prefix",
+      description: "Get a NetBox prefix by numeric ID.",
       parameters: IdParam,
       async execute(_id, params) {
         return format(await (await getClient()).getPrefix((params as { id: number }).id));
@@ -348,8 +348,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_get_available_ips",
-      label: "NetBox, свободные IP в префиксе",
-      description: "Показывает несколько свободных IP внутри указанного префикса NetBox по prefix_id",
+      label: "NetBox: Get Available IPs",
+      description: "List a bounded number of currently available IP address candidates in a NetBox prefix.",
       parameters: PrefixAvailableParam,
       async execute(_id, params) {
         const input = params as { prefix_id: number; limit?: number };
@@ -359,8 +359,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_check_ip_availability",
-      label: "NetBox, проверить IP",
-      description: "Проверяет, свободен конкретный IP или уже занят в NetBox",
+      label: "NetBox: Check IP Availability",
+      description: "Check whether a specific IP address is already assigned in NetBox, optionally in a VRF.",
       parameters: IpAvailabilityParam,
       async execute(_id, params) {
         const input = params as { address: string; vrf_id?: number };
@@ -370,8 +370,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_prepare_device_draft",
-      label: "NetBox, черновик новой железки",
-      description: "Собирает черновик новой железки: ищет конфликт имени, подбирает свободные IP, площадку, роль, вендора и модель",
+      label: "NetBox: Prepare Device Draft",
+      description: "Prepare a device-creation draft by checking name conflicts and suggesting IPs, site, role, vendor, and model. This does not create anything.",
       parameters: DeviceDraftParam,
       async execute(_id, params) {
         return format(await (await getClient()).prepareDeviceDraft(params as NetboxDeviceDraftParams));
@@ -380,8 +380,8 @@ export default definePluginEntry({
 
     api.registerTool({
       name: "netbox_check_device_presence",
-      label: "NetBox, есть ли устройство и отвечает ли",
-      description: "Ищет устройство или IP в NetBox и отдельно проверяет, отвечает ли найденный адрес",
+      label: "NetBox: Check Device Presence",
+      description: "Find a device or IP in NetBox and, when enabled, perform a separate network reachability check.",
       parameters: DevicePresenceParam,
       async execute(_id, params) {
         if (!enableReachabilityProbe) {
